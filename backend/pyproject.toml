@@ -1,0 +1,41 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "An airplane service  Backend"
+readme = "README.md"
+authors = [
+    { name = "binaysharma" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi-mail>=1.6.8",
+    "fastapi[standard]>=0.165.0",
+    "httpx>=0.29.0",
+    "passlib[bcrypt]>=1.9.6",
+    "psycopg[binary]>=3.3.9",
+    "pyjwt>=2.15.1",
+    "python-dotenv>=1.2.4",
+    "sqlmodel>=0.0.50",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+]
+
+[tool.uv.build-backend]
+module-name = [
+    "crud",
+    "external_services",
+    "internal",
+    "models",
+    "routers",
+    "schemas",
+    "utils",
+]
+module-root = ""
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"

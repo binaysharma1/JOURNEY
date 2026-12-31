@@ -1,0 +1,51 @@
+#compose.yaml helps to run multiple containers like our main app,datbases,caches in a single docker ship.
+
+services:
+  fastapi-app:
+    build: .
+    container_name: aero-service-app
+    ports:
+      - "8000:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in the environment}
+      OTP_PEPPER: ${OTP_PEPPER:-aeroservice-local-change-me}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_PORT: ${MAIL_PORT:-}
+      MAIL_SERVER: ${MAIL_SERVER:-}
+      MAIL_SSL_TLS: ${MAIL_SSL_TLS:-}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in the environment}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
+
+  db:
+    image: postgres:18
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in the environment}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the environment}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in the environment}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+
+volumes:
+  postgres_data:
+
+  # redis:
+  #   image: redis:latest
+  #   ports:
+  #     - "6379:6379"
