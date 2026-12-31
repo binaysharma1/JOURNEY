@@ -3,7 +3,6 @@
 services:
   fastapi-app:
     build: .
-    container_name: aero-service-app
     ports:
       - "8000:80"
     depends_on:
@@ -25,7 +24,6 @@ services:
 
   db:
     image: postgres:18
-    container_name: postgres-db
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in the environment}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the environment}
