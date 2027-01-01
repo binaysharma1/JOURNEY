@@ -6,7 +6,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session
 
-from backend.demo.models.rate_limits import RateLimitBucket
+from models.rate_limits import RateLimitBucket
 
 
 def consume_rate_limit_buckets(

@@ -1,7 +1,7 @@
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlmodel import Session, select
 
-from backend.demo.models.users import User
+from models.users import User
 from utils.security import hash_password
 
 

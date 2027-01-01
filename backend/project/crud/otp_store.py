@@ -1,7 +1,7 @@
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlmodel import Session, select
 
-from backend.demo.models.otp import EmailOTP
+from models.otp import EmailOTP
 from utils.otp import hash_otp_code, otp_expiry_time
 
 

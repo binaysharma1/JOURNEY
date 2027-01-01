@@ -130,3 +130,7 @@ def read(pid: int):
 
 
     ***
+
+
+
+For api design, i have a seperate repo , and auth,jwt and other stuffs are being implemented in the project.

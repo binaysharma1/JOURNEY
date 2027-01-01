@@ -5,7 +5,7 @@ from sqlalchemy import update
 from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session, select
 
-from backend.demo.models.sessions import UserSession
+from models.sessions import UserSession
 
 
 def create_user_session(
